@@ -136,5 +136,19 @@
     toast('作品已新增');
   });
 
+  /* ---------- 工具列 ---------- */
+  $('#refreshBtn').addEventListener('click', async () => {
+    await loadAll();
+    toast('已重新整理');
+  });
+
+  $('#claimBtn').addEventListener('click', async () => {
+    if (!confirm('把「沒有歸屬」的預約全部認領到你的帳號？\n（只影響 user_id 為空的資料，不會動到別人的）')) return;
+    const r = await SowStore.claimOrphanBookings();
+    if (!r.ok) { toast(r.message || '認領失敗'); return; }
+    await loadAll();
+    toast('已認領完成');
+  });
+
   showPane();
 })();

@@ -213,20 +213,49 @@ const SowStore = (() => {
       return { ok: false, message: '目前為純前端模式，管理密碼 sow2026。' };
     }
     const { data, error } = await sb.auth.signInWithPassword({ email, password });
-    if (error) return { ok: false, message: '電子郵件或密碼不正確。' };
+    if (error) {
+      // 常見錯誤給白話提示
+      const m = String(error.message || '').toLowerCase();
+      let msg = '電子郵件或密碼不正確。';
+      if (m.includes('email not confirmed')) msg = '這個帳號還沒驗證。請到 Supabase → Authentication → Users，把 Email Confirmed 設為確認。';
+      if (m.includes('invalid api key')) msg = 'Supabase 金鑰設定有誤，請確認 store.js 的 anon key。';
+      return { ok: false, message: msg };
+    }
     write(LS.user, { email: data.user.email, id: data.user.id });
     return { ok: true };
   }
   async function signOut() {
     localStorage.removeItem(LS.user);
-    if (sb) await sb.auth.signOut();
+    try { if (sb) await sb.auth.signOut(); } catch { /* 略過 */ }
   }
-  function currentUser() { return read(LS.user, null); }
+  function currentUser() {
+    const u = read(LS.user, null);
+    if (!u) return null;
+    // 有雲端時，額外確認 session 還活著；失效則清掉本地狀態
+    if (sb && !u.local) {
+      sb.auth.getSession().then(({ data }) => {
+        if (!data || !data.session) localStorage.removeItem(LS.user);
+      }).catch(() => {});
+    }
+    return u;
+  }
+
+  /* ---------- ⑨ 資料修復工具（後台用） ---------- */
+  // 把所有孤兒預約（user_id 不是目前登入者）認領回來
+  async function claimOrphanBookings() {
+    if (!online()) return { ok: false, message: '需要雲端連線' };
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user) return { ok: false, message: '請先登入' };
+    const { error } = await sb.from('bookings').update({ user_id: user.id }).is('user_id', null);
+    if (error) return { ok: false, message: error.message };
+    return { ok: true };
+  }
 
   return {
     listPortfolio, savePortfolio, deletePortfolio,
     listBookings, createBooking, updateBooking,
     signIn, signOut, currentUser,
+    claimOrphanBookings,
     flushQueue,
     get mode() { return sb ? 'supabase' : 'local'; },
     get pending() { return read(LS.queue, []).length; },
