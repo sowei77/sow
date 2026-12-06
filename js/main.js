@@ -89,6 +89,13 @@
     try {
       const r = await SowStore.createBooking(data);
       form.reset();
+      // 送出成功 → 顯示完成頁（含加 LINE 按鈕）
+      form.hidden = true;
+      const done = $('#bookDone');
+      if (done) {
+        done.hidden = false;
+        done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
       toast(r.queued ? '已暫存本機，連線後自動送出' : '已送出，我們會盡快回覆你');
     } catch (err) {
       toast('送出失敗，請稍後再試');
@@ -96,6 +103,18 @@
       btn.disabled = false; btn.textContent = '送出預約詢問';
     }
   });
+
+  /* ---------- 再送一筆：回到表單 ---------- */
+  const bookAgain = $('#bookAgain');
+  if (bookAgain) {
+    bookAgain.addEventListener('click', () => {
+      const done = $('#bookDone');
+      if (done) done.hidden = true;
+      form.hidden = false;
+      $('#name')?.focus();
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
 
   /* ---------- 導覽高亮 ---------- */
   const sections = ['works', 'learn', 'book'].map(id => document.getElementById(id));

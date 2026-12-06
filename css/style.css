@@ -293,3 +293,39 @@ footer {
 }
 .install-hint.show { display: flex; }
 .install-hint button { border: 0; background: none; font-size: 18px; line-height: 1; padding: 4px; }
+
+/* ---------- 預約完成頁 ---------- */
+.book-done {
+  padding: clamp(28px, 6vh, 44px) clamp(18px, 4vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--ink-2);
+  text-align: center;
+  animation: doneIn .45s ease both;
+}
+@keyframes doneIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.done-mark {
+  width: 52px; height: 52px; margin: 0 auto 18px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 24px;
+}
+.book-done h3 { margin: 0 0 10px; font-size: 18px; font-weight: 500; letter-spacing: .04em; }
+.done-text { margin: 0 0 22px; font-size: 13px; line-height: 1.9; color: #cfc6b8; }
+.btn-line {
+  width: 100%;
+  background: #06c755;
+  border-color: #06c755;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: .08em;
+}
+.btn-line:hover { background: #05a948; border-color: #05a948; }
+.line-ico {
+  display: inline-grid; place-items: center;
+  width: 20px; height: 20px; border-radius: 5px;
+  background: #fff; color: #06c755;
+  font-size: 12px; font-weight: 700;
+}

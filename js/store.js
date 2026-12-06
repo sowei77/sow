@@ -16,6 +16,35 @@ const SowStore = (() => {
     enabled: true, // 已接 Supabase 雲端
   };
 
+  /* ---------- ①-B 推播通知：新預約即時通知店長 ---------- */
+  const NOTIFY = {
+    endpoint: 'https://sow-line-notify.sowei3030.workers.dev/push',
+    key: 'sow2026push',
+    enabled: true,
+  };
+
+  // 送出後通知店長；失敗不影響訪客流程，靜默處理
+  function notifyOwner(booking) {
+    if (!NOTIFY.enabled || !NOTIFY.endpoint) return;
+    try {
+      fetch(NOTIFY.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          key: NOTIFY.key,
+          name: booking.name,
+          contact: booking.contact,
+          placement: booking.placement,
+          style: booking.style,
+          preferred_date: booking.preferred_date,
+          note: booking.note,
+          ref_image_url: booking.ref_image_url,
+        }),
+        keepalive: true,
+      }).catch(() => {});
+    } catch { /* 略過 */ }
+  }
+
   /* ---------- ② 通用 ---------- */
   const LS = {
     portfolio: 'sow.portfolio',
@@ -151,8 +180,14 @@ const SowStore = (() => {
         p_style: row.style, p_ref: row.ref_image_url, p_date: row.preferred_date, p_note: row.note,
       });
       if (error) pushQueue({ type: 'insertBooking', payload: { ...row, user_id: user?.id } });
-      else if (Array.isArray(data) && data[0]?.id) return { data: { ...row, id: data[0].id }, source: 'cloud' };
+      else if (Array.isArray(data) && data[0]?.id) {
+        const saved = { ...row, id: data[0].id };
+        notifyOwner(saved); // 雲端存檔成功 → 推播給店長
+        return { data: saved, source: 'cloud' };
+      }
     }
+    // 離線 / 純本機模式：仍先通知，避免漏接
+    if (!online()) notifyOwner(row);
     return { data: row, queued: !online() };
   }
 
