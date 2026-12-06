@@ -13,7 +13,7 @@ const SowStore = (() => {
   const SUPABASE = {
     url: 'https://uciebwgkjtoexvrqpnfd.supabase.co',
     key: 'sb_publishable_Xysso1VxwSrlEy04jd9RWw_KAaOPPY7',
-    enabled: false, // 建表 + 驗證通過後改成 true
+    enabled: true, // 已接 Supabase 雲端
   };
 
   /* ---------- ② 通用 ---------- */
