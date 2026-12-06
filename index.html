@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <!-- sow 刺青工作室 — 版本標記：SOW_BUILD_2026_12_06_V1 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>sow 刺青工作室｜客製刺青・刺青教學</title>
+  <meta name="description" content="sow 刺青工作室：黑灰寫實、日式傳統、極簡線條客製刺青，並提供系統化刺青教學課程。">
+
+  <meta name="theme-color" content="#0d0c0b">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="sow 刺青">
+  <meta name="application-name" content="sow 刺青">
+
+  <!-- 沒有實體圖檔就不放 icon 路徑，避免 404；用 SVG data URI 內嵌 -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0c0b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c8442b' font-family='serif'%3Es%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%230d0c0b'/%3E%3Ctext x='90' y='122' font-size='96' text-anchor='middle' fill='%23c8442b' font-family='serif'%3Es%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="scroll" id="scroll">
+
+    <header class="topbar">
+      <a class="brand" href="#top">
+        <span class="brand-mark">s<em>o</em>w</span>
+        <span class="brand-sub">Tattoo Studio</span>
+      </a>
+      <nav class="topnav">
+        <a href="#works" data-nav="works">作品</a>
+        <a href="#learn" data-nav="learn">教學</a>
+        <a href="#book" data-nav="book">預約</a>
+        <a href="./admin.html">管理</a>
+      </nav>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="hero-kicker">Taipei · Since 2016</div>
+      <h1>
+        每個人的痛<br>都值得被留下
+        <span>客製刺青 ／ 手繪草圖 ／ 一對一溝通</span>
+      </h1>
+      <p>
+        sow 是一間小工作室。我們相信刺青不是商品，是一段被決定的時間。
+        從第一張草圖到最後一層霧面，全程由同一位刺青師負責，不做流水線、不接抄圖。
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#book">預約諮詢</a>
+        <a class="btn btn-ghost" href="#works">看作品</a>
+      </div>
+      <div class="hero-meta">
+        <div>風格<b>黑灰寫實 / 日式 / 極簡</b></div>
+        <div>教學<b>基礎班・進階班</b></div>
+        <div>預約方式<b>表單詢問 → 現場討論</b></div>
+      </div>
+    </section>
+
+    <!-- ================= 作品 ================= -->
+    <section id="works">
+      <div class="sec-head">
+        <span class="sec-num">01 —</span>
+        <h2>作品</h2>
+        <p id="works-source" style="margin-left:auto">正在同步…</p>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="風格篩選"></div>
+
+      <div class="gallery" id="gallery">
+        <!-- 由 JS 產生 -->
+      </div>
+    </section>
+
+    <!-- ================= 教學 ================= -->
+    <section id="learn">
+      <div class="sec-head">
+        <span class="sec-num">02 —</span>
+        <h2>刺青教學</h2>
+        <p>不做速成班。十週的課程裡，你要先學會「不刺」，才知道什麼時候該停手。</p>
+      </div>
+
+      <div class="teach">
+        <div class="card">
+          <span class="lvl">COURSE 01</span>
+          <h3>基礎班 · 10 週</h3>
+          <ul>
+            <li>機器結構與針具認識</li>
+            <li>線條穩定度訓練（假皮 60 小時）</li>
+            <li>衛生消毒與感染控制實務</li>
+            <li>打霧過渡與黑灰階層</li>
+            <li>結業：完成一件真人小圖</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="lvl">COURSE 02</span>
+          <h3>進階班 · 12 週</h3>
+          <ul>
+            <li>寫實光影與皮膚色階補償</li>
+            <li>大面積草圖拆解與轉印</li>
+            <li>日式傳統構圖與留白</li>
+            <li>客戶溝通、報價與術後衛教</li>
+            <li>結業：個人風格系列 3 件</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="lvl">DETAIL</span>
+          <h3>上課方式</h3>
+          <ul>
+            <li>小班制，每梯次最多 4 人</li>
+            <li>每週一堂 4 小時實作 + 課後作業</li>
+            <li>材料與耗材由工作室提供</li>
+            <li>結業後可預約工作室時段練習</li>
+            <li>需年滿 18 歲，無經驗可</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 預約 ================= -->
+    <section id="book">
+      <div class="sec-head">
+        <span class="sec-num">03 —</span>
+        <h2>預約與諮詢</h2>
+        <p>填完後我們會在 2 個工作日內回覆，確認草圖方向與時段。</p>
+      </div>
+
+      <div class="form-wrap">
+        <div>
+          <div class="note-box">
+            工作室採全預約制。<br>
+            18 歲以下需家長陪同。<br>
+            訂金為總價 30%，改期請提前 3 天。<br>
+            <br>
+            想知道自己適合什麼？先把想法寫下來就好，不需要畫圖。
+          </div>
+        </div>
+
+        <form id="bookForm" novalidate>
+          <div class="row2">
+            <div class="field">
+              <label for="name">姓名 / 稱呼</label>
+              <input id="name" name="name" type="text" autocomplete="name" required placeholder="怎麼叫你">
+            </div>
+            <div class="field">
+              <label for="contact">聯絡方式（IG / LINE / 手機）</label>
+              <input id="contact" name="contact" type="text" required placeholder="@your_ig">
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="placement">想刺的位置</label>
+              <input id="placement" name="placement" type="text" placeholder="例：左前臂內側">
+            </div>
+            <div class="field">
+              <label for="style">偏好風格</label>
+              <select id="style" name="style">
+                <option value="">尚未決定</option>
+                <option>黑灰寫實</option>
+                <option>日式傳統</option>
+                <option>極簡線條</option>
+                <option>美式傳統</option>
+                <option>教學／練習</option>
+              </select>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="preferred_date">期望日期</label>
+              <input id="preferred_date" name="preferred_date" type="date">
+            </div>
+            <div class="field">
+              <label for="ref_image_url">參考圖連結（可留空）</label>
+              <input id="ref_image_url" name="ref_image_url" type="url" placeholder="https://">
+            </div>
+          </div>
+          <div class="field">
+            <label for="note">想說的話</label>
+            <textarea id="note" name="note" placeholder="尺寸大小、顏色、想紀念的事、預算範圍…"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%">送出預約詢問</button>
+          <p style="font-size:11px;color:#6f685d;line-height:1.7;margin:12px 0 0">
+            送出即表示同意我們以你留下的聯絡方式與你聯繫，不會用於其他用途。
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <span>sow tattoo studio · 台北市</span>
+      <span>IG @sow.tattoo · 週二至週日 12:00–21:00</span>
+    </footer>
+  </div>
+
+  <!-- Safari 分頁提示 -->
+  <div class="install-hint" id="installHint">
+    <span>想全螢幕顯示：點下方分享圖示 → 「加入主畫面」，之後從桌面開啟就沒有網址列。</span>
+    <button type="button" aria-label="關閉" id="hintClose">×</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

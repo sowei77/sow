@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <!-- sow 全螢幕外殼 — 只有需要時才使用 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>sow</title>
+  <meta name="theme-color" content="#0d0c0b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="sow 刺青">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0c0b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c8442b' font-family='serif'%3Es%3C/text%3E%3C/svg%3E">
+  <style>
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh;
+      overflow: hidden; overscroll-behavior: none; background: #0d0c0b;
+      /* 安全區域只在內頁處理，外殼不補 padding，避免雙重 */
+    }
+    iframe {
+      border: 0;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="frame"
+    src="./index.html"
+    allow="autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture; gyroscope; accelerometer"
+    allowfullscreen
+    title="sow 刺青工作室"></iframe>
+  <script>
+    // ?page=admin.html 切換內頁，只接受同層相對檔名
+    (() => {
+      const p = new URLSearchParams(location.search).get('page');
+      if (p && /^[a-z0-9_\-.]+\.html$/i.test(p) && !p.includes('..')) {
+        document.getElementById('frame').src = './' + p;
+      }
+    })();
+  </script>
+</body>
+</html>

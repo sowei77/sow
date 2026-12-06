@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <!-- sow 管理台 — SOW_BUILD_2026_12_06_V1 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>sow 管理台</title>
+  <meta name="theme-color" content="#0d0c0b">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="sow 管理">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0c0b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c8442b' font-family='serif'%3Es%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    .login-wrap { display: grid; place-items: center; min-height: 100dvh; padding: 24px; }
+    .login { width: 100%; max-width: 380px; }
+    .login h1 { font-size: 28px; margin: 0 0 6px; }
+    .login p { font-size: 13px; color: var(--muted); margin: 0 0 28px; line-height: 1.7; }
+    .pane { display: none; }
+    .pane.on { display: block; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+    .banner {
+      display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+      padding: 12px 16px; border: 1px solid var(--line); border-radius: 6px;
+      font-size: 12px; color: var(--muted); margin-bottom: 20px;
+    }
+    .banner b { color: var(--paper); font-weight: 600; }
+    .list { display: grid; gap: 12px; }
+    .item { border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; background: var(--ink-2); }
+    .item h4 { margin: 0 0 4px; font-size: 15px; }
+    .item .meta { font-size: 11px; letter-spacing: .1em; color: var(--muted); }
+    .item .body { font-size: 13px; line-height: 1.7; color: #cfc6b8; margin-top: 8px; white-space: pre-wrap; }
+    .item .acts { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .mini { font-size: 12px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: none; }
+    .mini.warn { border-color: #7a3b2e; color: #e08a72; }
+    .grid2 { display: grid; gap: 20px; }
+    @media (min-width: 900px) { .grid2 { grid-template-columns: 1fr 1fr; align-items: start; } }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:10px; letter-spacing:.14em; background:#2a251f; color:var(--muted); }
+    .badge.new { background: var(--accent); color:#fff; }
+  </style>
+</head>
+<body>
+  <div class="scroll">
+
+    <!-- ===== 未登入 ===== -->
+    <div class="login-wrap pane on" id="paneLogin">
+      <div class="login">
+        <a class="brand" href="./index.html" style="margin-bottom:32px">
+          <span class="brand-mark">s<em>o</em>w</span>
+          <span class="brand-sub">Admin</span>
+        </a>
+        <h1>店長登入</h1>
+        <p>登入後可管理作品集與查看預約詢問。<br><span id="modeHint"></span></p>
+        <form id="loginForm">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="username" required placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="password">密碼</label>
+            <input id="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%">登入</button>
+          <p id="loginMsg" style="color:#e08a72;font-size:12px;margin-top:12px"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===== 已登入 ===== -->
+    <div class="pane" id="paneAdmin">
+      <div class="topbar" style="position:sticky">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark">s<em>o</em>w</span>
+          <span class="brand-sub">Admin</span>
+        </a>
+        <div style="display:flex;gap:12px;align-items:center">
+          <span class="meta" id="whoami" style="font-size:11px;color:var(--muted)"></span>
+          <button class="mini" id="logout" type="button">登出</button>
+        </div>
+      </div>
+
+      <div style="padding: 24px clamp(16px,4vw,40px) 80px">
+        <div class="banner" id="syncBanner"></div>
+
+        <div class="tabs">
+          <button class="chip" id="tabBookings" aria-pressed="true" type="button">預約詢問</button>
+          <button class="chip" id="tabWorks" aria-pressed="false" type="button">作品集</button>
+        </div>
+
+        <!-- 預約 -->
+        <div id="viewBookings">
+          <div class="list" id="bookingList"></div>
+        </div>
+
+        <!-- 作品 -->
+        <div id="viewWorks" style="display:none">
+          <form id="workForm" style="margin-bottom:24px">
+            <div class="row2">
+              <div class="field"><label for="w_title">作品名稱</label><input id="w_title" required></div>
+              <div class="field"><label for="w_style">風格</label><input id="w_style" placeholder="黑灰寫實"></div>
+            </div>
+            <div class="field"><label for="w_image">圖片網址（可留空）</label><input id="w_image" type="url" placeholder="https://…"></div>
+            <div class="field"><label for="w_desc">說明</label><textarea id="w_desc" style="min-height:64px"></textarea></div>
+            <button class="btn btn-primary" type="submit">新增作品</button>
+          </form>
+          <div class="list" id="workList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+</html>
