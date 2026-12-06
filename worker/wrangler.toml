@@ -1,0 +1,10 @@
+name = "sow-line-notify"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# secrets（不進 repo，用 wrangler secret put 設定）：
+#   LINE_TOKEN   LINE Channel access token
+#   LINE_SECRET  LINE Channel secret
+#   OWNER_ID     接收通知的 LINE userId
+#   PUSH_KEY     網站呼叫 /push 的密鑰
