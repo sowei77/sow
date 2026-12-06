@@ -144,9 +144,14 @@ const SowStore = (() => {
     write(LS.bookings, local);
 
     if (online()) {
+      // 未登入訪客也可送出：user_id 由資料庫函式 sow_owner_id() 指派給店長
       const { user } = (await sb.auth.getUser()).data || {};
-      const { error } = await sb.from('bookings').insert({ ...row, user_id: user?.id });
+      const { data, error } = await sb.rpc('submit_booking', {
+        p_name: row.name, p_contact: row.contact, p_placement: row.placement,
+        p_style: row.style, p_ref: row.ref_image_url, p_date: row.preferred_date, p_note: row.note,
+      });
       if (error) pushQueue({ type: 'insertBooking', payload: { ...row, user_id: user?.id } });
+      else if (Array.isArray(data) && data[0]?.id) return { data: { ...row, id: data[0].id }, source: 'cloud' };
     }
     return { data: row, queued: !online() };
   }
